@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WEBO – Flight Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Theme switch (pure CSS). Checked = light mode. Keep this input as the FIRST element in <body>. -->
+  <input type="checkbox" id="theme-toggle" class="theme-input" aria-label="Switch between dark and light mode">
+
+  <!-- NAVBAR -->
+  <header class="nav">
+    <a href="#home" class="logo" aria-label="WEBO home">
+      <img src="images/logo.png" alt="WEBO" width="36" height="36">
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#about">About us</a>
+      <a href="#contact">Contact us</a>
+      <a href="#location">Location</a>
+    </nav>
+    <div class="nav__actions">
+      <label for="theme-toggle" class="theme-btn" title="Switch theme">
+        <span class="icon-moon" aria-hidden="true">☾</span>
+        <span class="icon-sun" aria-hidden="true">☀</span>
+        <span class="sr-only">Toggle dark / light mode</span>
+      </label>
+      <a href="#" class="btn btn--light">e-ticket Booking</a>
+    </div>
+  </header>
+
+  <main id="home">
+
+    <!-- HERO -->
+    <section class="hero">
+      <img class="hero__img" src="images/hero.jpg" alt="Airplane wing at sunset seen from the window">
+      <div class="hero__text">
+        <h1>Find Your Perfect Stay – Unwind In Comfort, Anywhere</h1>
+        <p>Discover handpicked stays that combine comfort, style, and unforgettable experiences.</p>
+      </div>
+      <a href="#about" class="hero__down" aria-label="Scroll down">⌄</a>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="about__badge">
+        <strong>91</strong>
+        <span>years of experience</span>
+      </div>
+      <div class="about__title">
+        <small class="eyebrow">About Us</small>
+        <h2>Affordable Flights, Stays, Buses &amp; Taxis In One Place.</h2>
+      </div>
+      <p class="about__text">
+        At Webo we're dedicated to helping travelers get the best deals on every step of the trip.
+        From budget-friendly flights and comfortable hotels to convenient buses and taxis, we simplify
+        how you plan and move — giving you transparent pricing, smooth booking, and reliable options
+        whenever you travel.
+      </p>
+    </section>
+
+    <!-- CHEAPEST FLIGHTS -->
+    <section class="flights">
+      <h2 class="section-title">Our Cheapest Flights</h2>
+      <div class="flights__grid">
+        <a href="#" class="stamp"><img src="images/stamp-sfax.jpg" alt="Sfax stamp"><span>Starting From 49.99$</span></a>
+        <a href="#" class="stamp"><img src="images/stamp-venice.jpg" alt="Venice stamp"><span>Starting From 44.99$</span></a>
+        <a href="#" class="stamp"><img src="images/stamp-Amsterdam.jpg" alt="Amsterdam stamp"><span>Starting From 58.99$</span></a>
+        <a href="#" class="stamp"><img src="images/stamp-jeddah.jpg" alt="Jeddah stamp"><span>Starting From 39.99$</span></a>
+        <a href="#" class="stamp"><img src="images/stamp-bangkok.jpg" alt="Bangkok stamp"><span>Starting From 72.99$</span></a>
+        <a href="#" class="stamp"><img src="images/stamp-istanbul.jpg" alt="Istanbul stamp"><span>Starting From 49.99$</span></a>
+        <a href="#" class="stamp"><img src="images/stamp-San Francisco.jpg" alt="San Francisco stamp"><span>Starting From 53$</span></a>
+        <a href="#" class="stamp"><img src="images/stamp-switzerland.jpg" alt="Switzerland stamp"><span>Starting From 64.99$</span></a>
+        <a href="#" class="stamp"><img src="images/stamp-Austin.jpg" alt="Austin stamp"><span>Starting From 53.99$</span></a>
+        <a href="#" class="stamp"><img src="images/stamp-jordan.jpg" alt="Jordan stamp"><span>Starting From 19.99$</span></a>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="why">
+      <img class="why__img" src="images/Traveler booking a flight on a laptop.png" alt="Traveler booking a flight on a laptop">
+      <div class="why__content">
+        <small class="eyebrow">Why Choose Us</small>
+        <h2>Unmatched Quality, Trust, And Service</h2>
+        <details class="faq">
+          <summary>How to book a ticket?</summary>
+          <p>Search your route, choose a flight, enter passenger details and confirm your booking.</p>
+        </details>
+        <details class="faq">
+          <summary>Is booking secure?</summary>
+          <p>Yes. Payments are encrypted and your data is never shared with third parties.</p>
+        </details>
+        <details class="faq">
+          <summary>Are prices final?</summary>
+          <p>The price you see includes taxes and fees. No hidden charges at checkout.</p>
+        </details>
+        <details class="faq" open>
+          <summary>How can I book?</summary>
+          <p>Booking is easy through our website or mobile app: simply choose your dates, select your trip, and complete the order process.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="reviews">
+      <small class="eyebrow">Testimonials</small>
+      <div class="reviews__head">
+        <h2>What Our Clients Say</h2>
+        <div class="reviews__arrows">
+          <button type="button" aria-label="Previous">←</button>
+          <button type="button" aria-label="Next">→</button>
+        </div>
+      </div>
+      <div class="reviews__list">
+        <article class="review">
+          <header>
+            <img src="images/user-1.jpg" alt="" width="44" height="44">
+            <div>
+              <h3>Eng. Mohamed</h3>
+              <p>Local Guide · 27 reviews</p>
+              <p><span class="stars" aria-label="2 out of 5">★★☆☆☆</span> 5 months ago</p>
+            </div>
+          </header>
+          <p>"Great service and very easy to book. The prices were better than anywhere else."</p>
+        </article>
+        <article class="review">
+          <header>
+            <img src="images/user-2.jpg" alt="" width="44" height="44">
+            <div>
+              <h3>Dr. Magdy</h3>
+              <p>Local Guide · 500 reviews</p>
+              <p><span class="stars" aria-label="4 out of 5">★★★★☆</span> 3 months ago</p>
+            </div>
+          </header>
+          <p>"Smooth booking, clear pricing and helpful support when I needed to change my flight."</p>
+        </article>
+      </div>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+    </section>
+
+    <!-- SERVICE AREAS -->
+    <section class="areas" id="location">
+      <small class="eyebrow">Service Areas</small>
+      <h2>Explore Our Extensive Service Offerings</h2>
+      <p>Explore our range of services crafted to enhance your stay. From daily housekeeping to luxurious amenities, we cater to your every need, ensuring comfort and convenience with every visit.</p>
+
+      <div class="gallery">
+        <img class="gallery__side gallery__side--l" src="images/Airport Directional Display.jpg" alt="Airport departures board">
+        <div class="gallery__main">
+          <h3>Find<br>Your Location</h3>
+          <img src="images/Onnirico – Luxury Travel Bags, Backpacks & Smart Luggage_.jpg" alt="Traveler with a blue suitcase at the airport">
+        </div>
+        <img class="gallery__side gallery__side--r" src="images/Basics Of Coordinating Your Passport And Flight Details.jpg" alt="Airplane on the runway">
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contact">
+      <p>Discover your ideal getaway experience: browse our curated stays and enjoy exclusive comfort and convenience.</p>
+      <a href="#" class="btn btn--light">Contact Us Today to book your premium stay</a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__card">
+      <a href="#home" class="logo"><img src="images/logo2.png" alt="WEBO" width="36" height="36"></a>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Services</a></li>
+        <li><a href="#about">About Us</a></li>
+      </ul>
+      <ul>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#location">Locations</a></li>
+        <li><a href="#">Privacy policy</a></li>
+      </ul>
+      <div class="footer__contact">
+        <h4>Contact Info</h4>
+        <p>📞 +201012345678</p>
+        <p>📍 Alexandria, Egypt</p>
+      </div>
+    </div>
+    <div class="footer__bar">
+      <p>© 2026 Web team project developers Alex University. All Rights Reserved.</p>
+      <div class="social">
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="Instagram">ig</a>
+        <a href="#" aria-label="Facebook">f</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

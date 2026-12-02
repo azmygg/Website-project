@@ -1,0 +1,267 @@
+/* =========================================================
+   WEBO – Flight Management System  |  style.css
+   Dark mode = default.  Light mode = when #theme-toggle is checked
+   (pure CSS, no JavaScript needed). If your friend adds JS later,
+   he can instead set  <html data-theme="light">  (supported below).
+   ========================================================= */
+
+/* ---------- 1. THEME TOKENS ---------- */
+:root {
+  --bg:        #1b1208;   /* page background */
+  --bg-alt:    #2a1a0c;   /* hero-to-section gradient end */
+  --bg-grad-2: #5a3220;   /* bottom warm brown */
+  --surface:   rgba(255, 255, 255, .14);  /* cards / faq / reviews */
+  --text:      #ffffff;
+  --text-soft: rgba(255, 255, 255, .78);
+  --accent:    #d99a2b;   /* gold */
+  --line:      rgba(255, 255, 255, .25);
+  --nav-bg:    rgba(20, 12, 5, .85);
+  --btn-bg:    #ffffff;
+  --btn-text:  #1b1208;
+  --footer-bg: #ffffff;
+  --footer-text: #1b1208;
+  --bar-bg:    #20242b;
+  --bar-text:  #ffffff;
+  --hero-shade: rgba(0, 0, 0, .35);
+  --shadow:    0 10px 30px rgba(0, 0, 0, .35);
+
+  --font-head: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --radius: 6px;
+  --max: 1100px;
+}
+
+/* Light mode */
+:root:has(#theme-toggle:checked),
+:root[data-theme="light"] {
+  --bg:        #fbf6ee;
+  --bg-alt:    #f3e6d2;
+  --bg-grad-2: #e9cfae;
+  --surface:   rgba(255, 255, 255, .8);
+  --text:      #2a1a0c;
+  --text-soft: #5b4631;
+  --accent:    #b0730f;
+  --line:      rgba(42, 26, 12, .25);
+  --nav-bg:    rgba(251, 246, 238, .9);
+  --btn-bg:    #2a1a0c;
+  --btn-text:  #ffffff;
+  --footer-bg: #2a1a0c;
+  --footer-text: #fbf6ee;
+  --bar-bg:    #e3d3bb;
+  --bar-text:  #2a1a0c;
+  --hero-shade: rgba(0, 0, 0, .15);
+  --shadow:    0 10px 30px rgba(90, 50, 20, .18);
+}
+
+/* ---------- 2. BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  transition: background .3s, color .3s;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.2; margin: 0; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.theme-input { position: absolute; opacity: 0; pointer-events: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.eyebrow { display: block; color: var(--accent); font-size: 12px; margin-bottom: 6px; }
+.section-title { font-size: 28px; font-weight: 600; }
+
+.btn {
+  display: inline-block; padding: 7px 14px; border-radius: 3px;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: transform .2s, opacity .2s;
+}
+.btn--light { background: var(--btn-bg); color: var(--btn-text); }
+.btn:hover { opacity: .85; transform: translateY(-1px); }
+
+/* Sections share the same side padding / max width */
+.about, .flights, .why, .reviews, .areas {
+  width: min(100% - 48px, var(--max));
+  margin-inline: auto;
+}
+
+/* ---------- 3. NAVBAR ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 12px 6vw;
+  background: var(--nav-bg);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav__links { display: flex; gap: 28px; font-size: 12px; }
+.nav__links a:hover { color: var(--accent); }
+.nav__actions { display: flex; align-items: center; gap: 12px; }
+.theme-btn {
+  width: 32px; height: 32px; display: grid; place-items: center;
+  border: 1px solid var(--line); border-radius: 50%; cursor: pointer; font-size: 15px;
+}
+.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+.icon-sun { display: none; }
+:root:has(#theme-toggle:checked) .icon-sun,
+:root[data-theme="light"] .icon-sun { display: inline; }
+:root:has(#theme-toggle:checked) .icon-moon,
+:root[data-theme="light"] .icon-moon { display: none; }
+.theme-input:focus-visible ~ .nav .theme-btn { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- 4. HERO ---------- */
+.hero { position: relative; height: min(78vh, 600px); min-height: 380px; overflow: hidden; background: #2b2f45; }
+.hero__img { width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ""; position: absolute; inset: 0; background: var(--hero-shade); }
+.hero__text {
+  position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 24px; text-align: center; padding: 0 24px;
+  color: #fff;
+}
+.hero__text h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 600; max-width: 20em; }
+.hero__text p { font-size: 13px; max-width: 40em; opacity: .9; }
+.hero__down { position: absolute; z-index: 2; bottom: 24px; left: 50%; translate: -50% 0; color: #fff; font-size: 20px; }
+
+/* ---------- 5. ABOUT ---------- */
+.about {
+  display: grid; grid-template-columns: auto 1fr 1.3fr; gap: 28px 40px;
+  align-items: start; padding: 56px 0 40px;
+}
+.about__badge {
+  border: 1.5px solid var(--accent); padding: 10px 18px;
+  display: flex; align-items: center; gap: 8px; margin-top: 18px;
+}
+.about__badge strong { font-family: var(--font-head); font-size: 40px; line-height: 1; }
+.about__badge span { font-size: 10px; max-width: 5em; line-height: 1.2; }
+.about__title h2 { font-size: 22px; font-weight: 600; max-width: 10em; }
+.about__text { font-size: 12px; color: var(--text-soft); letter-spacing: .03em; }
+
+/* ---------- 6. FLIGHTS (stamps) ---------- */
+.flights { padding: 16px 0 56px; }
+.flights__grid {
+  margin-top: 28px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 40px;
+}
+.stamp { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 160px; text-align: center; }
+.stamp img {
+  width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--surface);
+  box-shadow: var(--shadow); transition: transform .25s;
+}
+.stamp:hover img { transform: translateY(-4px) rotate(-1deg); }
+.stamp span { font-family: var(--font-head); font-size: 17px; font-weight: 600; }
+
+/* ---------- 7. WHY CHOOSE US ---------- */
+.why { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; padding: 40px 0 56px; }
+.why__img { width: 100%; max-height: 360px; object-fit: cover; border-radius: var(--radius); background: var(--surface); }
+.why__content h2 { font-size: 22px; margin-bottom: 18px; }
+.faq { background: var(--surface); border-radius: 4px; margin-bottom: 10px; font-size: 12px; }
+.faq summary {
+  list-style: none; cursor: pointer; padding: 11px 14px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "⌄"; transition: transform .2s; }
+.faq[open] summary::after { transform: rotate(180deg); }
+.faq p { padding: 0 14px 14px; color: var(--text-soft); font-size: 11px; }
+
+/* ---------- 8. TESTIMONIALS ---------- */
+.reviews { padding: 24px 0 56px; }
+.reviews__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.reviews__head h2 { font-size: 22px; }
+.reviews__arrows { display: flex; gap: 8px; }
+.reviews__arrows button {
+  width: 26px; height: 26px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--btn-bg); color: var(--btn-text); font-size: 13px;
+}
+.reviews__list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.review { background: var(--surface); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+.review header { display: flex; gap: 12px; margin-bottom: 12px; }
+.review img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--line); }
+.review h3 { font-size: 18px; }
+.review header p { font-size: 10px; color: var(--text-soft); line-height: 1.5; }
+.stars { color: var(--accent); letter-spacing: 1px; }
+.review > p { font-size: 11px; font-style: italic; color: var(--text-soft); }
+.dots { display: flex; justify-content: center; gap: 6px; margin-top: 18px; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
+.dots i.on { width: 22px; border-radius: 6px; background: var(--text); }
+
+/* ---------- 9. SERVICE AREAS ---------- */
+.areas { padding: 24px 0 64px; }
+.areas h2 { font-size: 22px; margin-bottom: 10px; }
+.areas > p { font-size: 12px; color: var(--text-soft); max-width: 60em; }
+.gallery {
+  margin-top: 48px; position: relative;
+  display: grid; grid-template-columns: 1fr minmax(240px, 1.2fr) 1fr; align-items: center; gap: 0;
+}
+.gallery::before { /* thin line through the gallery */
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line);
+}
+.gallery__main { position: relative; z-index: 1; }
+.gallery__main img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--surface); }
+.gallery__main h3 {
+  position: absolute; z-index: 2; left: -90px; top: 50%; translate: 0 -60%;
+  font-size: 34px; color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, .5);
+}
+.gallery__side { position: relative; z-index: 1; width: 100%; height: 170px; object-fit: cover; background: var(--surface); }
+.gallery__side--l { margin-left: -6vw; width: calc(100% + 6vw); }
+.gallery__side--r { margin-right: -6vw; width: calc(100% + 6vw); }
+
+/* ---------- 10. CTA ---------- */
+.cta {
+  margin-top: 40px; padding: 48px max(24px, 6vw) 120px;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-grad-2) 100%);
+  display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+}
+.cta p { font-size: 11px; max-width: 32em; }
+
+/* ---------- 11. FOOTER ---------- */
+.footer { margin-top: -80px; position: relative; }
+.footer__card {
+  width: min(100% - 48px, 1000px); margin-inline: auto;
+  background: var(--footer-bg); color: var(--footer-text);
+  padding: 32px 40px; border-radius: 4px 4px 0 0;
+  display: grid; grid-template-columns: auto 1fr 1fr 1.3fr; gap: 32px; align-items: start;
+  font-size: 11px; box-shadow: var(--shadow);
+}
+.footer__card li { margin-bottom: 8px; }
+.footer__card li::before { content: "• "; }
+.footer__card a:hover { color: var(--accent); }
+.footer__contact h4 { font-family: var(--font-body); font-size: 11px; font-weight: 700; margin-bottom: 8px; }
+.footer__contact p { margin-bottom: 8px; }
+.footer__bar {
+  background: var(--bar-bg); color: var(--bar-text);
+  padding: 14px 6vw; display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px; font-size: 11px;
+}
+.social { display: flex; gap: 10px; }
+.social a {
+  width: 24px; height: 24px; border-radius: 50%; background: #fff; color: #20242b;
+  display: grid; place-items: center; font-size: 10px; font-weight: 700;
+}
+
+/* ---------- 12. RESPONSIVE ---------- */
+@media (max-width: 860px) {
+  .nav__links { display: none; }
+  .about { grid-template-columns: 1fr; }
+  .why { grid-template-columns: 1fr; }
+  .reviews__list { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr; }
+  .gallery::before, .gallery__side--l { display: none; }
+  .gallery__side--r { margin: 16px 0 0; width: 100%; }
+  .gallery__main h3 { left: 16px; font-size: 28px; }
+  .footer__card { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .stamp { width: 130px; }
+  .footer__card { grid-template-columns: 1fr; }
+  .nav { padding-inline: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
