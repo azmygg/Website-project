@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEBO | Book Your Flight</title>
+
+    <script src="ebooking.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="ebooking.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">WEBO<span>.</span></a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#booking" class="active">Book a Flight</a>
+            <a href="#destinations">Destinations</a>
+            <a href="manage-booking.html">Manage Booking</a>
+        </div>
+
+        <a href="#booking" class="nav-btn">Book Now</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-text">
+            <span>YOUR JOURNEY STARTS HERE</span>
+            <h1>Discover The World<br>With WEBO</h1>
+            <p>
+                Find your perfect flight and travel to your favorite
+                destinations with comfort and confidence.
+            </p>
+            <a href="#booking" class="main-btn">Book Your Flight</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="ebooking-images/hero-plane.jpg" alt="Airplane in the sky">
+        </div>
+    </header>
+
+    <!-- Travel Information -->
+    <section class="travel-info">
+        <div>
+            <strong>100+</strong>
+            <span>Destinations</span>
+        </div>
+        <div>
+            <strong>50+</strong>
+            <span>Airline Partners</span>
+        </div>
+        <div>
+            <strong>24/7</strong>
+            <span>Customer Support</span>
+        </div>
+        <div>
+            <strong>Easy</strong>
+            <span>Online Booking</span>
+        </div>
+    </section>
+
+    <main>
+
+        <!-- Booking Section -->
+        <section class="booking" id="booking">
+
+            <div class="section-title">
+                <span>BOOK YOUR TRIP</span>
+                <h2>Where Would You Like To Go?</h2>
+            </div>
+
+            <form action="flight-results.html" method="GET">
+
+                <div class="trip-options">
+                    <label>
+                        <input type="radio" name="trip" value="round" checked>
+                        Round Trip
+                    </label>
+
+                    <label>
+                        <input type="radio" name="trip" value="oneway">
+                        One Way
+                    </label>
+
+                    <label>
+                        <input type="radio" name="trip" value="multi">
+                        Multi City
+                    </label>
+                </div>
+
+                <div class="form-grid">
+
+                    <!-- From -->
+                    <div>
+                        <label>From</label>
+                        <div class="city-input-wrapper">
+                            <input
+                                type="text"
+                                name="from"
+                                placeholder="Departure city"
+                                data-city-input
+                                autocomplete="off"
+                                required
+                            >
+                            <ul class="city-suggestions"></ul>
+                        </div>
+                    </div>
+
+                    <!-- To -->
+                    <div>
+                        <label>To</label>
+                        <div class="city-input-wrapper">
+                            <input
+                                type="text"
+                                name="to"
+                                placeholder="Destination city"
+                                data-city-input
+                                autocomplete="off"
+                                required
+                            >
+                            <ul class="city-suggestions"></ul>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label>Departure</label>
+                        <input type="date" name="departure" required>
+                    </div>
+
+                    <div>
+                        <label>Return</label>
+                        <input type="date" name="return">
+                    </div>
+
+                    <div>
+                        <label>Passengers</label>
+                        <select name="passengers">
+                            <option value="1">1 Passenger</option>
+                            <option value="2">2 Passengers</option>
+                            <option value="3">3 Passengers</option>
+                            <option value="4">4 Passengers</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Class</label>
+                        <select name="class">
+                            <option value="economy">Economy</option>
+                            <option value="business">Business</option>
+                            <option value="first">First Class</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="search-btn">
+                    Search Flights →
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Destinations Section -->
+        <section class="destinations" id="destinations">
+
+            <div class="section-title">
+                <span>EXPLORE THE WORLD</span>
+                <h2>Popular Destinations</h2>
+                <p>
+                    Discover some of the most beautiful places around the world.
+                </p>
+            </div>
+
+            <div class="destination-grid">
+
+                <article class="destination-card">
+                    <img src="ebooking-images/paris.jpg" alt="Paris">
+                    <div>
+                        <h3>Paris, France</h3>
+                        <p>The city of lights and romance.</p>
+                    </div>
+                </article>
+
+                <article class="destination-card">
+                    <img src="ebooking-images/dubai.jpg" alt="Dubai">
+                    <div>
+                        <h3>Dubai, UAE</h3>
+                        <p>Experience luxury and adventure.</p>
+                    </div>
+                </article>
+
+                <article class="destination-card">
+                    <img src="ebooking-images/istanbul.jpg" alt="Istanbul">
+                    <div>
+                        <h3>Istanbul, Turkey</h3>
+                        <p>Where history meets modern life.</p>
+                    </div>
+                </article>
+
+                <article class="destination-card">
+                    <img src="ebooking-images/london.jpg" alt="London">
+                    <div>
+                        <h3>London, UK</h3>
+                        <p>Discover history and modern city life.</p>
+                    </div>
+                </article>
+
+                <article class="destination-card">
+                    <img src="ebooking-images/maldives.jpg" alt="Maldives">
+                    <div>
+                        <h3>Maldives</h3>
+                        <p>Enjoy paradise beaches and crystal waters.</p>
+                    </div>
+                </article>
+
+                <article class="destination-card">
+                    <img src="ebooking-images/rome.jpg" alt="Rome">
+                    <div>
+                        <h3>Rome, Italy</h3>
+                        <p>Explore ancient history and Italian culture.</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+
+            <div class="section-title">
+                <span>WHY WEBO</span>
+                <h2>Travel With Confidence</h2>
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature">
+                    <h3>✈ Easy Booking</h3>
+                    <p>Book your flight in just a few simple steps.</p>
+                </div>
+
+                <div class="feature">
+                    <h3>🎫 E-Tickets</h3>
+                    <p>Get your digital ticket anytime, anywhere.</p>
+                </div>
+
+                <div class="feature">
+                    <h3>🌍 Global Destinations</h3>
+                    <p>Explore destinations around the world.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-about">
+                <a href="index.html" class="logo">WEBO<span>.</span></a>
+                <p>
+                    Making your travel dreams come true.
+                    Discover the world with easy and comfortable
+                    flight booking.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="#booking">Book a Flight</a>
+                <a href="#destinations">Destinations</a>
+                <a href="manage-booking.html">Manage Booking</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Support</h3>
+                <a href="#">Help Center</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Contact Us</a>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>📍 Alexandria, Egypt</p>
+                <p>✉ support@webo.com</p>
+                <p>☎ +201012345678</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 WEBO. All Rights Reserved.</p>
+
+            <div class="social-links">
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+
+    </footer>
+
+</body>
+</html>
