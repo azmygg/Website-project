@@ -1,264 +1,60 @@
-
-//E-Booking Page JavaScript
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const bookingForm = document.querySelector('.booking form');
-
-    if (!bookingForm) {
-        return;
-    }
-
-    const tripOptions = document.querySelectorAll('input[name="trip"]');
-    const fromInput = bookingForm.querySelector('input[name="from"]');
-    const toInput = bookingForm.querySelector('input[name="to"]');
-    const departureInput = bookingForm.querySelector('input[name="departure"]');
-    const returnInput = bookingForm.querySelector('input[name="return"]');
-    const cityInputs = bookingForm.querySelectorAll('[data-city-input]');
-
-    // ---- Youssef: start (prefill the search form from the URL, used by Change Flight and Edit search) ----
-    (function prefillFromUrl() {
-        const p = new URLSearchParams(window.location.search);
-        if (!p.has("from") && !p.has("to")) {
-            // Fresh start (no search values in the URL): forget any unfinished change.
-            window.sessionStorage.removeItem("weboChange");
-            return;
-        }
-
-        const tripRadio = bookingForm.querySelector('input[name="trip"][value="' + p.get("trip") + '"]');
-        if (tripRadio) {
-            tripRadio.checked = true;
-            tripRadio.dispatchEvent(new Event("change", { bubbles: true }));
-        }
-
-        if (p.has("from")) fromInput.value = p.get("from");
-        if (p.has("to")) toInput.value = p.get("to");
-        if (p.has("departure")) departureInput.value = p.get("departure");
-        if (p.has("return")) returnInput.value = p.get("return");
-
-        const passengers = bookingForm.querySelector('select[name="passengers"]');
-        if (passengers && p.has("passengers")) passengers.value = p.get("passengers");
-
-        const travelClass = bookingForm.querySelector('select[name="class"]');
-        if (travelClass && p.has("class")) travelClass.value = p.get("class");
-    })();
-    // ---- Youssef: end ----
-
-    const cities = [
-        "Alexandria, Egypt",
-        "Cairo, Egypt",
-        "London, United Kingdom",
-        "Paris, France",
-        "Rome, Italy",
-        "Istanbul, Turkey",
-        "Dubai, United Arab Emirates",
-        "Abu Dhabi, United Arab Emirates",
-        "Jeddah, Saudi Arabia",
-        "Riyadh, Saudi Arabia",
-        "Doha, Qatar",
-        "Amsterdam, Netherlands",
-        "Madrid, Spain",
-        "Barcelona, Spain",
-        "New York, United States",
-        "Los Angeles, United States",
-        "Toronto, Canada",
-        "Tokyo, Japan",
-        "Singapore",
-        "Malé, Maldives"
-    ];
-
-    // Get today's date
-    const today = new Date();
-
-    const localToday = new Date(
-        today.getTime() - today.getTimezoneOffset() * 60000
-    ).toISOString().split("T")[0];
-
-    departureInput.min = localToday;
-    returnInput.min = localToday;
-
-    // Handle trip type selection
-    function updateTripType() {
-
-        const selectedTrip = bookingForm.querySelector(
-            'input[name="trip"]:checked'
-        ).value;
-
-        const returnContainer = returnInput.closest('.form-grid > div');
-
-        if (selectedTrip === "oneway") {
-
-            returnInput.required = false;
-            returnInput.disabled = true;
-            returnInput.value = "";
-
-            returnContainer.style.display = "none";
-
-        } else {
-
-            returnInput.disabled = false;
-            returnInput.required = selectedTrip === "round";
-
-            returnContainer.style.display = "flex";
-        }
-    }
-
-    tripOptions.forEach(function (option) {
-        option.addEventListener("change", updateTripType);
-    });
-
-    updateTripType();
-
-    // Validate departure and return dates
-    departureInput.addEventListener("change", function () {
-
-        returnInput.min = departureInput.value || localToday;
-
-        if (
-            returnInput.value &&
-            returnInput.value < departureInput.value
-        ) {
-            returnInput.value = "";
-        }
-    });
-
-    // City autocomplete functionality
-    cityInputs.forEach(function (input) {
-
-        const suggestionsList =
-            input.parentElement.querySelector('.city-suggestions');
-
-        function closeSuggestions() {
-            suggestionsList.classList.remove("show");
-            suggestionsList.innerHTML = "";
-        }
-
-        input.addEventListener("input", function () {
-
-            const searchText = input.value.trim().toLowerCase();
-
-            suggestionsList.innerHTML = "";
-
-            if (searchText.length === 0) {
-                closeSuggestions();
-                return;
-            }
-
-            const matchingCities = cities.filter(function (city) {
-                return city.toLowerCase().includes(searchText);
-            });
-
-            matchingCities.forEach(function (city) {
-
-                const item = document.createElement("li");
-
-                item.textContent = city;
-
-                item.addEventListener("click", function () {
-
-                    input.value = city;
-
-                    closeSuggestions();
-
-                    input.focus();
-                });
-
-                suggestionsList.appendChild(item);
-            });
-
-            if (matchingCities.length > 0) {
-                suggestionsList.classList.add("show");
-            } else {
-                closeSuggestions();
-            }
-        });
-
-        // Keyboard controls
-        input.addEventListener("keydown", function (event) {
-
-            if (event.key === "Escape") {
-                closeSuggestions();
-            }
-
-            if (
-                event.key === "Enter" &&
-                suggestionsList.classList.contains("show")
-            ) {
-
-                const firstSuggestion =
-                    suggestionsList.querySelector("li");
-
-                if (firstSuggestion) {
-                    event.preventDefault();
-                    firstSuggestion.click();
-                }
-            }
-        });
-
-        input.addEventListener("blur", function () {
-            setTimeout(closeSuggestions, 150);
-        });
-    });
-
-    // Form submission and validation
-    bookingForm.addEventListener("submit", function (event) {
-
-        const selectedTrip = bookingForm.querySelector(
-            'input[name="trip"]:checked'
-        ).value;
-
-        if (selectedTrip === "multi") {
-
-            event.preventDefault();
-
-            alert(
-                "Multi-city booking is not available yet. Please select Round Trip or One Way."
-            );
-
-            return;
-        }
-
-        if (
-            fromInput.value.trim().toLowerCase() ===
-            toInput.value.trim().toLowerCase()
-        ) {
-
-            event.preventDefault();
-
-            alert(
-                "Departure and destination cities must be different."
-            );
-
-            toInput.focus();
-
-            return;
-        }
-
-        if (departureInput.value < localToday) {
-
-            event.preventDefault();
-
-            alert("Departure date cannot be in the past.");
-
-            departureInput.focus();
-
-            return;
-        }
-
-        if (
-            selectedTrip === "round" &&
-            returnInput.value < departureInput.value
-        ) {
-
-            event.preventDefault();
-
-            alert(
-                "Return date must be on or after the departure date."
-            );
-
-            returnInput.focus();
-        }
-
-    });
-
+document.addEventListener('DOMContentLoaded', () => {
+  const { cities, store } = WEBO;
+  const form = document.getElementById('search-form');
+  const from = form.from, to = form.to, dep = form.departure, ret = form.return;
+  const today = new Date().toISOString().slice(0, 10);
+  dep.min = ret.min = today;
+
+  // City autocomplete
+  document.querySelectorAll('[data-city-input]').forEach(input => {
+    const list = input.parentElement.querySelector('.city-suggestions');
+    const render = () => {
+      const q = input.value.trim().toLowerCase();
+      const hits = cities.filter(c => !q || c.name.toLowerCase().includes(q) || c.code.toLowerCase().startsWith(q)).slice(0, 8);
+      list.replaceChildren(...hits.map(c => {
+        const li = document.createElement('li');
+        li.textContent = `${c.name} (${c.code})`;
+        li.addEventListener('mousedown', e => { e.preventDefault(); input.value = c.name; list.classList.remove('show'); });
+        return li;
+      }));
+      list.classList.toggle('show', hits.length > 0);
+    };
+    input.addEventListener('input', render);
+    input.addEventListener('focus', render);
+    input.addEventListener('blur', () => list.classList.remove('show'));
+  });
+
+  // Prefill: URL (?to=Venice from the home page) > last saved search
+  const P = new URLSearchParams(location.search);
+  const saved = store.get('search', {});
+  from.value = P.get('from') || saved.from || '';
+  to.value = P.get('to') || '';
+  if (saved.departure >= today) dep.value = saved.departure;
+  form.passengers.value = saved.passengers || '1';
+  form.class.value = saved.class || 'economy';
+
+  // Trip type: no return date for one-way
+  const syncTrip = () => {
+    const oneWay = form.trip.value === 'oneway';
+    ret.disabled = oneWay;
+    if (oneWay) ret.value = '';
+  };
+  form.querySelectorAll('[name=trip]').forEach(r => r.addEventListener('change', syncTrip));
+  dep.addEventListener('change', () => { ret.min = dep.value || today; });
+  syncTrip();
+
+  // Popular destination cards fill the "To" field
+  document.querySelectorAll('[data-city]').forEach(card => card.addEventListener('click', () => {
+    to.value = card.dataset.city;
+    setTimeout(() => (from.value ? dep : from).focus({ preventScroll: true }), 400);
+  }));
+
+  form.addEventListener('submit', e => {
+    to.setCustomValidity(WEBO.findCity(from.value).code === WEBO.findCity(to.value).code ? 'Departure and destination must differ.' : '');
+    if (ret.value && ret.value < dep.value) { e.preventDefault(); ret.setCustomValidity('Return must be after departure.'); ret.reportValidity(); return; }
+    ret.setCustomValidity('');
+    if (!form.checkValidity()) return;
+    store.set('search', Object.fromEntries(new FormData(form)));
+  });
+  to.addEventListener('input', () => to.setCustomValidity(''));
 });

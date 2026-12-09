@@ -265,3 +265,12 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- 13. SHARED-COMPONENT ADDITIONS (navbar/footer injected by components.js) ---------- */
+button.theme-btn { background: none; color: inherit; font: inherit; padding: 0; }
+.nav__links a[aria-current="page"] { color: var(--accent); }
+.footer--flat { margin-top: 48px; }
+@media (max-width: 860px) {
+  .nav { flex-wrap: wrap; }
+  .nav__links { display: flex; order: 3; width: 100%; justify-content: center; flex-wrap: wrap; gap: 6px 18px; }
+}

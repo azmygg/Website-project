@@ -1,482 +1,89 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flight Results | WEBO</title>
-
-    <script src="flight-results.js" defer></script>
-
-    <link rel="stylesheet" href="flight-results.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+  <script src="components.js"></script>
+  <title>Flight Results | WEBO</title>
+  <script src="flight-results.js" defer></script>
 </head>
-
 <body>
+  <div id="site-header"></div>
 
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="logo">WEBO<span>.</span></div>
+  <header class="page-hero">
+    <small class="eyebrow">YOUR JOURNEY</small>
+    <h1>Available Flights</h1>
+    <p>Choose the perfect flight for your next journey.</p>
+  </header>
 
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="ebooking.html" class="active">Book a Flight</a></li>
-            <li><a href="ebooking.html#destinations">Destinations</a></li>
-            <li><a href="#">Manage Booking</a></li>
-        </ul>
+  <main class="page">
+    <div class="banner" id="change-banner" hidden></div>
 
-        <a href="ebooking.html" class="nav-btn">Book Now</a>
-    </nav>
-
-
-    <!-- Search Summary -->
-    <section class="search-summary">
-
-        <div class="summary-heading">
-            <span>YOUR JOURNEY</span>
-            <h1>Available Flights</h1>
-            <p>Choose the perfect flight for your next journey.</p>
-        </div>
-
-        <div class="search-details">
-
-            <div class="location">
-                <small>FROM</small>
-                <h2 id="from-city">Cairo <span>CAI</span></h2>
-                <p>Departure Airport</p>
-            </div>
-
-            <div class="flight-arrow">→</div>
-
-            <div class="location">
-                <small>TO</small>
-                <h2 id="to-city">London <span>LHR</span></h2>
-                <p>Arrival Airport</p>
-            </div>
-
-            <div class="detail-item">
-                <small>DEPARTURE</small>
-                <strong id="departure-date">20 Dec 2026</strong>
-            </div>
-
-            <div class="detail-item">
-                <small>RETURN</small>
-                <strong id="return-date">Not selected</strong>
-            </div>
-
-            <div class="detail-item">
-                <small>PASSENGERS</small>
-                <strong id="passenger-count">1 Adult</strong>
-            </div>
-
-            <div class="detail-item">
-                <small>CLASS</small>
-                <strong id="travel-class">Economy</strong>
-            </div>
-
-            <a href="ebooking.html" class="edit-search">Edit Search</a>
-
-        </div>
-
+    <section class="panel summary">
+      <div class="location"><small>FROM</small><h2 id="from-city">Cairo <span>CAI</span></h2><p class="muted">Departure Airport</p></div>
+      <div class="arrow">→</div>
+      <div class="location"><small>TO</small><h2 id="to-city">London <span>LHR</span></h2><p class="muted">Arrival Airport</p></div>
+      <div><small>DEPARTURE</small><strong id="departure-date">–</strong></div>
+      <div><small>RETURN</small><strong id="return-date">Not selected</strong></div>
+      <div><small>PASSENGERS</small><strong id="passenger-count">1 Adult</strong></div>
+      <div><small>CLASS</small><strong id="travel-class">Economy</strong></div>
+      <a href="ebooking.html" class="btn btn--ghost btn--lg">Edit Search</a>
     </section>
 
-
-    <!-- Results Container -->
-    <main class="results-container">
-
-        <!-- Filters -->
-        <aside class="filters">
-
-            <div class="filter-heading">
-                <h2>Filters</h2>
-                <a href="#">Reset</a>
-            </div>
-
-            <div class="filter-section">
-                <h3>Stops</h3>
-
-                <label>
-                    <input type="checkbox">
-                    Non-stop
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    1 Stop
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    2+ Stops
-                </label>
-            </div>
-
-            <div class="filter-section">
-                <h3>Departure Time</h3>
-
-                <label>
-                    <input type="checkbox">
-                    Morning
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    Afternoon
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    Evening
-                </label>
-            </div>
-
-            <div class="filter-section">
-                <h3>Airlines</h3>
-
-                <label>
-                    <input type="checkbox">
-                    EgyptAir
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    British Airways
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    Turkish Airlines
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    Lufthansa
-                </label>
-            </div>
-
-            <div class="filter-section">
-                <h3>Price Range</h3>
-
-                <div class="price-values">
-                    <span>EGP 100</span>
-                    <span>EGP 2000</span>
-                </div>
-
-                <input type="range" min="100" max="2000" value="2000">
-            </div>
-
-        </aside>
-
-
-        <!-- Flights Section -->
-        <section class="flights-section">
-
-            <div class="results-top">
-                <div>
-                    <h2>Flight Options</h2>
-                    <p>We found 4 flights for your journey.</p>
-                </div>
-
-                <div class="sort-box">
-                    <label for="sort">Sort by:</label>
-
-                    <select id="sort">
-                        <option>Recommended</option>
-                        <option>Lowest Price</option>
-                        <option>Shortest Duration</option>
-                        <option>Earliest Departure</option>
-                    </select>
-                </div>
-            </div>
-
-
-            <!-- Flight 1 -->
-            <div class="flight-card">
-
-                <div class="flight-top">
-
-                    <div class="airline">
-                        <div class="airline-logo">E</div>
-
-                        <div>
-                            <h3>EgyptAir</h3>
-                            <span>MS 985</span>
-                        </div>
-                    </div>
-
-                    <span class="tag">BEST VALUE</span>
-
-                </div>
-
-                <div class="flight-middle">
-
-                    <div class="flight-time">
-                        <h2>09:30</h2>
-                        <strong id="flight-from-1">CAI</strong>
-                        <span>Cairo Airport</span>
-                    </div>
-
-                    <div class="flight-duration">
-                        <span>4h 30m</span>
-                        <div class="flight-line"></div>
-                        <small>Non-stop</small>
-                    </div>
-
-                    <div class="flight-time">
-                        <h2>14:00</h2>
-                        <strong id="flight-to-1">LHR</strong>
-                        <span>Heathrow Airport</span>
-                    </div>
-
-                </div>
-
-                <div class="flight-bottom">
-
-                    <div class="flight-extra">
-                        <span>✓ Cabin baggage included</span>
-                        <span>✓ Standard seat selection</span>
-                    </div>
-
-                    <div class="flight-price">
-                        <small>Starting from</small>
-                        <h2>EGP 8,500</h2>
-                        <a href="#" class="select-btn">Select Flight</a>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- Flight 2 -->
-            <div class="flight-card">
-
-                <div class="flight-top">
-
-                    <div class="airline">
-                        <div class="airline-logo ba">BA</div>
-
-                        <div>
-                            <h3>British Airways</h3>
-                            <span>BA 154</span>
-                        </div>
-                    </div>
-
-                    <span class="tag">POPULAR</span>
-
-                </div>
-
-                <div class="flight-middle">
-
-                    <div class="flight-time">
-                        <h2>11:15</h2>
-                        <strong>CAI</strong>
-                        <span>Cairo Airport</span>
-                    </div>
-
-                    <div class="flight-duration">
-                        <span>5h 10m</span>
-                        <div class="flight-line"></div>
-                        <small>Non-stop</small>
-                    </div>
-
-                    <div class="flight-time">
-                        <h2>16:25</h2>
-                        <strong>LHR</strong>
-                        <span>Heathrow Airport</span>
-                    </div>
-
-                </div>
-
-                <div class="flight-bottom">
-
-                    <div class="flight-extra">
-                        <span>✓ Cabin baggage included</span>
-                        <span>✓ In-flight entertainment</span>
-                    </div>
-
-                    <div class="flight-price">
-                        <small>Starting from</small>
-                        <h2>EGP 10,200</h2>
-                        <a href="#" class="select-btn">Select Flight</a>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- Flight 3 -->
-            <div class="flight-card">
-
-                <div class="flight-top">
-
-                    <div class="airline">
-                        <div class="airline-logo turkish">T</div>
-
-                        <div>
-                            <h3>Turkish Airlines</h3>
-                            <span>TK 691</span>
-                        </div>
-                    </div>
-
-                    <span class="tag">LOW PRICE</span>
-
-                </div>
-
-                <div class="flight-middle">
-
-                    <div class="flight-time">
-                        <h2>15:40</h2>
-                        <strong>CAI</strong>
-                        <span>Cairo Airport</span>
-                    </div>
-
-                    <div class="flight-duration">
-                        <span>6h 20m</span>
-                        <div class="flight-line stop"></div>
-                        <small>1 Stop</small>
-                    </div>
-
-                    <div class="flight-time">
-                        <h2>22:00</h2>
-                        <strong>LHR</strong>
-                        <span>Heathrow Airport</span>
-                    </div>
-
-                </div>
-
-                <div class="flight-bottom">
-
-                    <div class="flight-extra">
-                        <span>✓ Cabin baggage included</span>
-                        <span>✓ 1 Stop included</span>
-                    </div>
-
-                    <div class="flight-price">
-                        <small>Starting from</small>
-                        <h2>EGP 7,900</h2>
-                        <a href="#" class="select-btn">Select Flight</a>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- Flight 4 -->
-            <div class="flight-card">
-
-                <div class="flight-top">
-
-                    <div class="airline">
-                        <div class="airline-logo lufthansa">L</div>
-
-                        <div>
-                            <h3>Lufthansa</h3>
-                            <span>LH 581</span>
-                        </div>
-                    </div>
-
-                    <span class="tag">PREMIUM</span>
-
-                </div>
-
-                <div class="flight-middle">
-
-                    <div class="flight-time">
-                        <h2>18:20</h2>
-                        <strong>CAI</strong>
-                        <span>Cairo Airport</span>
-                    </div>
-
-                    <div class="flight-duration">
-                        <span>5h 45m</span>
-                        <div class="flight-line"></div>
-                        <small>Non-stop</small>
-                    </div>
-
-                    <div class="flight-time">
-                        <h2>00:05</h2>
-                        <strong>LHR</strong>
-                        <span>Heathrow Airport</span>
-                    </div>
-
-                </div>
-
-                <div class="flight-bottom">
-
-                    <div class="flight-extra">
-                        <span>✓ Cabin baggage included</span>
-                        <span>✓ Premium service</span>
-                    </div>
-
-                    <div class="flight-price">
-                        <small>Starting from</small>
-                        <h2>EGP 11,500</h2>
-                        <a href="#" class="select-btn">Select Flight</a>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- Footer -->
-    <footer class="footer">
-
-        <div class="footer-content">
-
-            <div class="footer-about">
-                <div class="logo">WEBO<span>.</span></div>
-
-                <p>
-                    Your journey begins with us.
-                    Discover new destinations and enjoy
-                    a comfortable booking experience.
-                </p>
-            </div>
-
-            <div class="footer-links">
-                <h3>Quick Links</h3>
-                <a href="index.html">Home</a>
-                <a href="ebooking.html">Book a Flight</a>
-                <a href="ebooking.html#destinations">Destinations</a>
-            </div>
-
-            <div class="footer-links">
-                <h3>Support</h3>
-                <a href="#">Help Center</a>
-                <a href="#">Contact Us</a>
-                <a href="#">FAQs</a>
-            </div>
-
-            <div class="footer-contact">
-                <h3>Contact</h3>
-                <p>Email: support@webo.com</p>
-                <p>Alexandria, Egypt</p>
-            </div>
-
+    <div class="results">
+      <aside class="filters">
+        <header><h2>Filters</h2><a href="#" id="reset-filters">Reset</a></header>
+        <div class="filter"><h3>Stops</h3>
+          <label><input type="checkbox" data-filter="stops" value="0"> Non-stop</label>
+          <label><input type="checkbox" data-filter="stops" value="1"> 1 Stop</label>
+          <label><input type="checkbox" data-filter="stops" value="2"> 2+ Stops</label></div>
+        <div class="filter"><h3>Departure Time</h3>
+          <label><input type="checkbox" data-filter="time" value="morning"> Morning</label>
+          <label><input type="checkbox" data-filter="time" value="afternoon"> Afternoon</label>
+          <label><input type="checkbox" data-filter="time" value="evening"> Evening</label></div>
+        <div class="filter"><h3>Airlines</h3>
+          <label><input type="checkbox" data-filter="airline" value="EgyptAir"> EgyptAir</label>
+          <label><input type="checkbox" data-filter="airline" value="British Airways"> British Airways</label>
+          <label><input type="checkbox" data-filter="airline" value="Turkish Airlines"> Turkish Airlines</label>
+          <label><input type="checkbox" data-filter="airline" value="Lufthansa"> Lufthansa</label></div>
+        <div class="filter"><h3>Max Price</h3>
+          <p class="muted" id="price-label">EGP –</p>
+          <input type="range" id="price-range" aria-label="Maximum price"></div>
+      </aside>
+
+      <section>
+        <div class="results-top">
+          <div><h2>Flight Options</h2><p class="muted" id="results-count"></p></div>
+          <div class="sort"><label for="sort">Sort by:</label>
+            <select id="sort">
+              <option value="recommended">Recommended</option><option value="price">Lowest Price</option>
+              <option value="duration">Shortest Duration</option><option value="departure">Earliest Departure</option>
+            </select></div>
         </div>
+        <div id="flight-list"></div>
+      </section>
+    </div>
+  </main>
 
-        <div class="footer-bottom">
-            <p>© 2026 WEBO. All Rights Reserved.</p>
+  <dialog id="book-dialog">
+    <form id="passenger-form">
+      <h2>Passenger Details</h2>
+      <p class="muted" id="dialog-summary"></p>
+      <div class="field"><label for="firstname">First name</label><input type="text" id="firstname" required autocomplete="given-name"></div>
+      <div class="field"><label for="lastname">Last name</label><input type="text" id="lastname" required autocomplete="family-name"></div>
+      <div class="field"><label for="email">Email</label><input type="email" id="email" required autocomplete="email"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn--ghost btn--lg" id="dialog-cancel">Cancel</button>
+        <button type="submit" class="btn btn--light btn--lg">Confirm Booking</button>
+      </div>
+    </form>
+  </dialog>
 
-            <div class="social-links">
-                <a href="#">Facebook</a>
-                <a href="#">Instagram</a>
-                <a href="#">LinkedIn</a>
-            </div>
-        </div>
-
-    </footer>
-
+  <div id="site-footer"></div>
 </body>
 </html>
