@@ -4,9 +4,9 @@ const Flight = require('./models/Flight');
 const { FLIGHT } = require('./fields');
 
 const flights = [
-  { flightNumber: 'WB101', airline: 'WEBO Air', origin: 'Cairo', destination: 'Dubai', departureDate: '2027-01-10', departureTime: '09:00', arrivalTime: '12:30', price: 199, seatsAvailable: 42, image: 'images/hero.jpg' },
-  { flightNumber: 'MS985', airline: 'EgyptAir', origin: 'Cairo', destination: 'London', departureDate: '2027-01-12', departureTime: '09:30', arrivalTime: '14:00', price: 8500, seatsAvailable: 28, image: 'images/stamp-Venice.jpg' },
-  { flightNumber: 'BA154', airline: 'British Airways', origin: 'Cairo', destination: 'London', departureDate: '2027-01-15', departureTime: '11:15', arrivalTime: '16:25', price: 10200, seatsAvailable: 15, image: 'images/stamp-Amsterdam.jpg' },
+  { flightNumber: 'WB101', airline: 'WEBO Air', origin: 'Cairo', destination: 'Dubai', departureDate: '2027-01-10', departureTime: '09:00', arrivalTime: '12:30', price: 199, seatsAvailable: 42, image: 'images/stamp-Dubai.jpg' },
+  { flightNumber: 'MS985', airline: 'EgyptAir', origin: 'Cairo', destination: 'London', departureDate: '2027-01-12', departureTime: '09:30', arrivalTime: '14:00', price: 8500, seatsAvailable: 28, image: 'images/stamp-London.jpg' },
+  { flightNumber: 'BA154', airline: 'British Airways', origin: 'Cairo', destination: 'London', departureDate: '2027-01-15', departureTime: '11:15', arrivalTime: '16:25', price: 10200, seatsAvailable: 15, image: 'images/stamp-London.jpg' },
   { flightNumber: 'TK691', airline: 'Turkish Airlines', origin: 'Cairo', destination: 'Istanbul', departureDate: '2027-01-18', departureTime: '15:40', arrivalTime: '19:00', price: 4900, seatsAvailable: 33, image: 'images/stamp-Istanbul.jpg' },
   { flightNumber: 'LH581', airline: 'Lufthansa', origin: 'Cairo', destination: 'Frankfurt', departureDate: '2027-01-20', departureTime: '18:20', arrivalTime: '22:05', price: 11500, seatsAvailable: 9, image: 'images/stamp-Switzerland.jpg' },
   { flightNumber: 'AF552', airline: 'Air France', origin: 'Alexandria', destination: 'Paris', departureDate: '2027-01-22', departureTime: '08:10', arrivalTime: '12:40', price: 9300, seatsAvailable: 21, image: 'images/stamp-Venice.jpg' },
@@ -18,7 +18,7 @@ const flights = [
   { flightNumber: 'QF202', airline: 'Qantas', origin: 'San Francisco', destination: 'Austin', departureDate: '2027-02-16', departureTime: '08:00', arrivalTime: '11:40', price: 5300, seatsAvailable: 24, image: 'images/stamp-Austin.jpg' },
 
   // --- Added to match homepage / ebooking destination links ---
-  { flightNumber: 'AZ781', airline: 'ITA Airways', origin: 'Cairo', destination: 'Rome', departureDate: '2027-02-20', departureTime: '10:00', arrivalTime: '13:20', price: 7600, seatsAvailable: 22, image: 'ebooking-images/rome.jpg' },
+  { flightNumber: 'AZ781', airline: 'ITA Airways', origin: 'Cairo', destination: 'Rome', departureDate: '2027-02-20', departureTime: '10:00', arrivalTime: '13:20', price: 7600, seatsAvailable: 22, image: 'images/stamp-Rome.jpg' },
   { flightNumber: 'WB204', airline: 'WEBO Air', origin: 'Cairo', destination: 'Venice', departureDate: '2027-02-22', departureTime: '14:30', arrivalTime: '18:10', price: 8100, seatsAvailable: 19, image: 'images/stamp-Venice.jpg' },
   { flightNumber: 'WB305', airline: 'WEBO Air', origin: 'Cairo', destination: 'Sfax', departureDate: '2027-02-25', departureTime: '07:15', arrivalTime: '09:00', price: 1800, seatsAvailable: 36, image: 'images/stamp-sfax.jpg' },
   { flightNumber: 'WB410', airline: 'WEBO Air', origin: 'Cairo', destination: 'Maldives', departureDate: '2027-03-01', departureTime: '20:00', arrivalTime: '08:30', price: 13400, seatsAvailable: 14, image: 'ebooking-images/maldives.jpg' },
