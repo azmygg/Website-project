@@ -140,7 +140,7 @@ project/
     models/
       Flight.js
       Booking.js
-    seeds.js
+    seed.js
     package.json
     package-lock.json
     .env.example
@@ -189,7 +189,7 @@ project/
 
 | Member | Full name | Student ID | Phase 1 contribution | Phase 2 contribution |
 |---|---|---|---|---|
-| Azmy | Mahmoud Mostafa Mahmoud | 2406243612 | Landing page: HTML, CSS, Figma design, and light/dark mode. | Database development with Maro: Flight and Booking models, seed data, and `seeds.js`. |
+| Azmy | Mahmoud Mostafa Mahmoud | 2406243612 | Landing page: HTML, CSS, Figma design, and light/dark mode. | Database development with Maro: Flight and Booking models, seed data, and `seed.js`. |
 | Maro | Marwan Mohammad Shehata | 2406249854 | Landing page: JavaScript. | Database and seeding with Azmy; developed the Manage Flights page (`manage-flights.html/js`), including flight CRUD operations and user feedback. |
 | Joe | Youssef Taha Elsayed Shahien | 2406243222 | Manage Booking page: JavaScript. | Back-end and API development with Nour: repository organization, MongoDB connection, Express middleware, `server.js`, all seven API routes, validation and error handling, and Postman testing. |
 | Nour | Nour Eldin Ehab Said Ali | 2406247640 | Flight Search Results page: JavaScript. | Back-end and API development with Joe; frontend integration helpers (`config.js`, `api.js`, `fields.js`, `adapters.js`, `states.js`), API integration and testing, booking lookup integration, and documentation/screenshots preparation. |
